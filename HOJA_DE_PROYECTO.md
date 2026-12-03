@@ -37,6 +37,7 @@ separa stems con IA, analiza acordes y tempo, pone marcadores y exporta (WAV/MP3
 - **1.15**: modo de poca memoria (Stems). **1.14**: pestaña Stems. **1.11–1.13**: Extraer, `.shproj`, lote, bloqueos de inicio/fin.
 
 ## Reglas permanentes
+- **Móvil y zoom (regla de todas las apps de Sampled Head, desde 26.12.7)**: toda zona que se pueda ampliar (rejillas, piano roll, formas de onda, secuenciadores…) se amplía pellizcando con dos dedos y se desplaza con dos dedos; un dedo sigue editando. En el móvil (desde 360 px de ancho): una vista cada vez con pestañas grandes abajo, botones de ~44 px, textos de 12 px o más, etiquetas estrechas, lo poco usado tras «⋯ Más» y nada cortado. Probar con tamaños de móvil y gestos de dos dedos. Detalle en la hoja de SH-apps («Móvil y zoom — REGLA»).
 - Entrega `sampledhead-editor-vN.zip` con carpeta, standalone de un archivo y esta hoja; versión en la guía y en la barra inferior.
 - Informe de error .txt automático y botón manual.
 - Al cambiar de versión: `window.__VER`, `gverE` (ES/EN), comentario de cabecera y `sw.js` (`shed-<versión>`).
