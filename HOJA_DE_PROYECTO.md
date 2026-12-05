@@ -20,6 +20,7 @@ separa stems con IA, analiza acordes y tempo, pone marcadores y exporta (WAV/MP3
 - `sw.js` — caché `shed-<versión>`; conserva LAME, ORT y `sh-models-v1`; solo borra sus propias cachés.
 
 ## Historial
+- **26.12.29** (05-12-2026): Grabar › dispositivo **«🔊 Sonido del ordenador»**: graba todo lo que suene (apps, webs). Escritorio Windows: directo. Mac con macOS 13+: directo. **macOS 12**: el sistema no lo permite; si hay BlackHole/Loopback lo elige solo, si no muestra la guía (BlackHole 2ch + Dispositivo de salida múltiple). Web (Chrome/Edge): el navegador pregunta qué pestaña o pantalla compartir (marcar «compartir audio»). Monitor apagado al grabar el sistema (evita eco); si se deja de compartir, la grabación para sola.
 - **26.12.0** (01-12-2026): **versión común de Sampled Head.** Todas las apps (web, escritorio, plataforma, Android y portal) llevan el mismo número AA.MM.N y avanza en todas con cada entrega (`SH-apps/scripts/version.py --next`). Los plugins VST y MPC siguen con su número.
 - **1.24** (01-12-2026): Importar › «Enlace (YouTube, SoundCloud…)»: `importUrl` usa `SH.media.fromUrl` (sh-core 1.7.0): escritorio con yt-dlp, Android con NewPipeExtractor, navegador solo enlaces directos. Probado en Chrome con el puente de escritorio y el de Android simulados; sin probar en el programa ni en el móvil reales.
 - **1.23** (28-11-2026): icono nuevo con el estilo del logo de Sampled Head (círculo naranja con sombra, aparato en crema con huecos naranjas y pegatina negra inclinada con el nombre), como FuzzHead, GlitchHead y TapeHead. Archivos `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `apple-touch-icon.png` y `favicon-32.png` (los iconos ya no van incrustados en base64 en el HTML ni en el manifiesto). Fuente: `gen.py` del chat (SVG → PNG con Chrome).
@@ -44,6 +45,7 @@ separa stems con IA, analiza acordes y tempo, pone marcadores y exporta (WAV/MP3
 - Probar en Chrome headless y decir qué no se ha probado.
 
 ## Límites conocidos
+- Sonido del ordenador: probado en Chrome headless con captura simulada; no probado en Windows ni Mac reales. En la web, Safari/Firefox no comparten audio del sistema.
 - Tracker: la detección en directos (sin silencios) es orientativa: revisar los cortes. Metadatos: solo MP3 y WAV (FLAC/M4A no); escribir en el archivo original necesita Chrome/Edge de escritorio o la app de Windows/Mac (en Electron, sin probar en real).
 - Stems con el modelo real no probado en el móvil del usuario (el error `Aborted()` de la 1.14 quedó mitigado, no confirmado).
 - Acordes y tempo probados solo con audio sintético.
