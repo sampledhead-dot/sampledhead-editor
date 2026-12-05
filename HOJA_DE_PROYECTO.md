@@ -20,6 +20,7 @@ separa stems con IA, analiza acordes y tempo, pone marcadores y exporta (WAV/MP3
 - `sw.js` — caché `shed-<versión>`; conserva LAME, ORT y `sh-models-v1`; solo borra sus propias cachés.
 
 ## Historial
+- **26.12.30** (05-12-2026): macOS 12: hoja «Grabar el sonido del Mac» con los pasos de BlackHole y botones para descargarlo y buscarlo; el informe .txt añade la línea «Grabar» (entrada, estado del sonido del sistema, aviso).
 - **26.12.29** (05-12-2026): Grabar › dispositivo **«🔊 Sonido del ordenador»**: graba todo lo que suene (apps, webs). Escritorio Windows: directo. Mac con macOS 13+: directo. **macOS 12**: el sistema no lo permite; si hay BlackHole/Loopback lo elige solo, si no muestra la guía (BlackHole 2ch + Dispositivo de salida múltiple). Web (Chrome/Edge): el navegador pregunta qué pestaña o pantalla compartir (marcar «compartir audio»). Monitor apagado al grabar el sistema (evita eco); si se deja de compartir, la grabación para sola.
 - **26.12.0** (01-12-2026): **versión común de Sampled Head.** Todas las apps (web, escritorio, plataforma, Android y portal) llevan el mismo número AA.MM.N y avanza en todas con cada entrega (`SH-apps/scripts/version.py --next`). Los plugins VST y MPC siguen con su número.
 - **1.24** (01-12-2026): Importar › «Enlace (YouTube, SoundCloud…)»: `importUrl` usa `SH.media.fromUrl` (sh-core 1.7.0): escritorio con yt-dlp, Android con NewPipeExtractor, navegador solo enlaces directos. Probado en Chrome con el puente de escritorio y el de Android simulados; sin probar en el programa ni en el móvil reales.
