@@ -20,6 +20,7 @@ separa stems con IA, analiza acordes y tempo, pone marcadores y exporta (WAV/MP3
 - `sw.js` — caché `shed-<versión>`; conserva LAME, ORT y `sh-models-v1`; solo borra sus propias cachés.
 
 ## Historial
+- **26.12.32 (05-12-2026): Editor**: Análisis › **Notas: riff, solo y acordes** (Basic Pitch en `vendor/notes-worker.js`, el mismo worker que el Extractor): detecta si es bajo, solo/melodía o acordes (automático o a mano), notas con compás.pulso y figura, riff principal (patrones de 1/2/4 compases repetidos), acordes por pulso con bajo (A/C), tonalidad, tempo editable (÷2 ×2), rollo de notas con pellizco/Ctrl+rueda, escuchar original/notas/los dos, tablatura (bajo 4/5, guitarra), MIDI y .txt. **Guardar**: si el proyecto ya está en «Mis proyectos», 💾/Ctrl+S guarda encima sin preguntar; «Guardar como…» (menú, Ctrl+Mayús+S) pide nombre.
 - **26.12.31 (05-12-2026): Stems (Editor, CrazyHead, SP Bank Head)**: el modelo Demucs 6s (fp16weights) con onnxruntime-web 1.20.1 falla siempre al crearse en WASM con optimización 'all'/'basic'/'extended' (lanza un número, p. ej. 2425937888, y luego «Aborted()»); solo funciona con `graphOptimizationLevel:'disabled'`. Ahora se usa siempre 'disabled' en WASM. El Editor además reinicia el motor solo (recarga ort con otra URL) tras un fallo, sin recargar la página.
 - **26.12.30** (05-12-2026): macOS 12: hoja «Grabar el sonido del Mac» con los pasos de BlackHole y botones para descargarlo y buscarlo; el informe .txt añade la línea «Grabar» (entrada, estado del sonido del sistema, aviso).
 - **26.12.29** (05-12-2026): Grabar › dispositivo **«🔊 Sonido del ordenador»**: graba todo lo que suene (apps, webs). Escritorio Windows: directo. Mac con macOS 13+: directo. **macOS 12**: el sistema no lo permite; si hay BlackHole/Loopback lo elige solo, si no muestra la guía (BlackHole 2ch + Dispositivo de salida múltiple). Web (Chrome/Edge): el navegador pregunta qué pestaña o pantalla compartir (marcar «compartir audio»). Monitor apagado al grabar el sistema (evita eco); si se deja de compartir, la grabación para sola.
@@ -47,6 +48,7 @@ separa stems con IA, analiza acordes y tempo, pone marcadores y exporta (WAV/MP3
 - Probar en Chrome headless y decir qué no se ha probado.
 
 ## Límites conocidos
+- Notas: probado solo con audio sintético (bajo y acordes) en Chrome headless (CPU); la primera vez descarga el modelo de jsdelivr (hace falta conexión). En acordes, la tablatura solo pone la nota más fuerte de cada momento.
 - Sonido del ordenador: probado en Chrome headless con captura simulada; no probado en Windows ni Mac reales. En la web, Safari/Firefox no comparten audio del sistema.
 - Tracker: la detección en directos (sin silencios) es orientativa: revisar los cortes. Metadatos: solo MP3 y WAV (FLAC/M4A no); escribir en el archivo original necesita Chrome/Edge de escritorio o la app de Windows/Mac (en Electron, sin probar en real).
 - Stems con el modelo real no probado en el móvil del usuario (el error `Aborted()` de la 1.14 quedó mitigado, no confirmado).
